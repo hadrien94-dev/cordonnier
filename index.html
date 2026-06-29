@@ -1,630 +1,1091 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legendre Électricité – Artisan Électricien Nogent-sur-Marne</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>L'Atelier Vaugirard — Serrurerie, Cordonnerie & Gravure à Paris 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        :root {
-            --black: #0d0d0d;
-            --yellow: #FFD100;
-            --yellow-dark: #E6BC00;
-            --red: #E32B2B;
-            --red-dark: #C42222;
-            --gray-100: #f5f4f0;
-            --gray-200: #e8e6df;
-            --gray-400: #9e9b91;
-            --gray-600: #5c5a54;
-            --white: #ffffff;
-            --font-display: 'Barlow Condensed', sans-serif;
-            --font-body: 'Barlow', sans-serif;
-        }
+  :root {
+    --marine: #14233D;
+    --marine-deep: #0B1729;
+    --marine-mid: #1E3358;
+    --cream: #F7F3EA;
+    --stone: #ECE5D6;
+    --paper: #FFFDF8;
+    --camel: #C17F3E;
+    --camel-light: #DDA468;
+    --leather: #8C4A2B;
+    --urgence: #B23A2E;
+    --urgence-dark: #8E2C22;
+    --ink: #1C1B17;
+    --ink-soft: #58544A;
+    --line: rgba(20,35,61,0.14);
+    --gold: #B68A4E;
+  }
 
-        html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
 
-        body {
-            background: var(--black);
-            color: var(--white);
-            font-family: var(--font-body);
-            font-size: 16px;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(20,35,61,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-        /* ─── NAV ─── */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(13,13,13,0.96);
-            border-bottom: 2px solid var(--yellow);
-            backdrop-filter: blur(8px);
-        }
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--yellow);
-            letter-spacing: 0.05em;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .logo svg { width: 20px; height: 20px; }
+  h1, h2, h3, h4 { font-family: 'Merriweather', serif; color: var(--marine); letter-spacing: -0.01em; }
 
-        .nav-cta {
-            background: var(--yellow);
-            color: var(--black);
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.05em;
-            padding: 0.5rem 1.25rem;
-            text-decoration: none;
-            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
-            transition: background 0.15s;
-            white-space: nowrap;
-        }
-        .nav-cta:hover { background: var(--yellow-dark); }
+  a { color: inherit; }
 
-        /* ─── HERO ─── */
-        .hero {
-            position: relative;
-            min-height: 88vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            padding: 4rem 1.5rem 5rem;
-        }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background:
-                repeating-linear-gradient(
-                    90deg,
-                    transparent,
-                    transparent 59px,
-                    rgba(255,209,0,0.04) 60px
-                ),
-                repeating-linear-gradient(
-                    0deg,
-                    transparent,
-                    transparent 59px,
-                    rgba(255,209,0,0.04) 60px
-                );
-            pointer-events: none;
-        }
-        .hero-stripe {
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 5px;
-            background: repeating-linear-gradient(90deg, var(--yellow) 0 40px, var(--black) 40px 48px);
-        }
-        .hero-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255,209,0,0.12);
-            border: 1px solid rgba(255,209,0,0.3);
-            color: var(--yellow);
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 0.35rem 0.85rem;
-            margin-bottom: 1.5rem;
-        }
-        h1 {
-            font-family: var(--font-display);
-            font-size: clamp(3.5rem, 10vw, 7.5rem);
-            font-weight: 900;
-            line-height: 0.92;
-            letter-spacing: -0.01em;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-        }
-        h1 .accent { color: var(--yellow); display: block; }
+  img { max-width: 100%; display: block; }
 
-        .hero-sub {
-            font-size: 1.15rem;
-            color: rgba(255,255,255,0.6);
-            max-width: 520px;
-            margin-bottom: 2.5rem;
-            line-height: 1.55;
-        }
-        .hero-btns {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .btn-urgence {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--red);
-            color: #fff;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-            transition: background 0.15s, transform 0.1s;
-        }
-        .btn-urgence:hover { background: var(--red-dark); transform: translateY(-2px); }
-        .btn-urgence svg { width: 20px; height: 20px; animation: ring 2s ease-in-out infinite; }
-        @keyframes ring {
-            0%, 100% { transform: rotate(0); }
-            10%, 30% { transform: rotate(-10deg); }
-            20%, 40% { transform: rotate(10deg); }
-            50% { transform: rotate(0); }
-        }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.6rem; }
 
-        .btn-devis {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: 1.5px solid rgba(255,255,255,0.25);
-            color: rgba(255,255,255,0.7);
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 0.9rem 1.5rem;
-            text-decoration: none;
-            transition: border-color 0.15s, color 0.15s;
-        }
-        .btn-devis:hover { border-color: var(--yellow); color: var(--yellow); }
+  ::selection { background: var(--camel-light); color: var(--marine-deep); }
 
-        /* ─── TRUST BAR ─── */
-        .trust-bar {
-            background: var(--yellow);
-            color: var(--black);
-            padding: 1rem 1.5rem;
-            overflow: hidden;
-        }
-        .trust-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            gap: 2.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.95rem;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-        .trust-item svg { width: 18px; height: 18px; }
+  :focus-visible { outline: 3px solid var(--camel); outline-offset: 2px; }
 
-        /* ─── SECTIONS ─── */
-        section { padding: 5rem 1.5rem; }
-        .section-inner { max-width: 1100px; margin: 0 auto; }
-        .section-label {
-            font-family: var(--font-display);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--yellow);
-            margin-bottom: 0.75rem;
-        }
-        h2 {
-            font-family: var(--font-display);
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            line-height: 1;
-            margin-bottom: 3rem;
-        }
+  .stitch-frame {
+    border: 1.5px dashed rgba(193,127,62,0.55);
+    border-radius: 4px;
+  }
 
-        /* ─── PRESTATIONS ─── */
-        .prestations { background: #111; }
-        .presta-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1px;
-            border: 1px solid #222;
-        }
-        .presta-card {
-            background: #111;
-            padding: 2.5rem 2rem;
-            border: 1px solid #222;
-            transition: background 0.2s, border-color 0.2s;
-            position: relative;
-        }
-        .presta-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: var(--yellow);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.2s;
-        }
-        .presta-card:hover { background: #161616; border-color: #333; }
-        .presta-card:hover::before { transform: scaleX(1); }
-        .presta-num {
-            font-family: var(--font-display);
-            font-size: 4rem;
-            font-weight: 900;
-            color: rgba(255,209,0,0.12);
-            line-height: 1;
-            margin-bottom: 1rem;
-        }
-        .presta-card h3 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.75rem;
-        }
-        .presta-card p {
-            font-size: 0.9rem;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.65;
-        }
-        .presta-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
+  header.nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(20,35,61,0.97);
+    border-bottom: 1px solid rgba(193,127,62,0.35);
+    backdrop-filter: blur(6px);
+  }
 
-        /* ─── ZONE + CONTACT ─── */
-        .zone-contact {
-            background: var(--black);
-            border-top: 1px solid #1e1e1e;
-        }
-        .zone-contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-        @media (max-width: 768px) {
-            .zone-contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-        }
-        .zone-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 1.25rem;
-        }
-        .zone-tag {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.6);
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.35rem 0.8rem;
-        }
-        .info-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.9rem 0;
-            border-bottom: 1px solid #1e1e1e;
-            font-size: 0.9rem;
-            color: rgba(255,255,255,0.6);
-        }
-        .info-row:first-child { border-top: 1px solid #1e1e1e; margin-top: 1.5rem; }
-        .info-row svg { color: var(--yellow); width: 18px; height: 18px; flex-shrink: 0; }
-        .info-row strong { color: #fff; font-weight: 600; margin-right: 4px; }
+  .nav-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1.6rem; max-width: 1180px; margin: 0 auto;
+    gap: 1rem;
+  }
 
-        /* ─── FORM ─── */
-        .form-card {
-            background: #111;
-            border: 1px solid #222;
-            padding: 2.5rem;
-        }
-        .form-card h3 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--yellow);
-            margin-bottom: 1.75rem;
-        }
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label {
-            display: block;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.4);
-            margin-bottom: 0.4rem;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            background: #0d0d0d;
-            border: 1px solid #2a2a2a;
-            color: #fff;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            padding: 0.75rem 1rem;
-            transition: border-color 0.15s;
-            outline: none;
-            resize: none;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus { border-color: var(--yellow); }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
-        .btn-submit {
-            width: 100%;
-            background: var(--yellow);
-            color: var(--black);
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 1rem;
-            border: none;
-            cursor: pointer;
-            transition: background 0.15s, transform 0.1s;
-        }
-        .btn-submit:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.7rem;
+    text-decoration: none; flex-shrink: 0;
+  }
 
-        /* ─── FOOTER ─── */
-        footer {
-            background: #080808;
-            border-top: 2px solid #1a1a1a;
-            padding: 2rem 1.5rem;
-            text-align: center;
-        }
-        footer p {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.25);
-            line-height: 1.8;
-        }
-        footer a { color: var(--yellow); text-decoration: none; }
+  .nav-logo-mark {
+    width: 38px; height: 38px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--camel);
+    border-radius: 50%;
+    background: var(--marine-deep);
+  }
 
-        /* ─── ANIMATIONS ─── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .hero-content > * {
-            animation: fadeUp 0.6s ease both;
-        }
-        .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
-        .hero-content > *:nth-child(2) { animation-delay: 0.15s; }
-        .hero-content > *:nth-child(3) { animation-delay: 0.25s; }
-        .hero-content > *:nth-child(4) { animation-delay: 0.35s; }
+  .nav-logo-text {
+    font-family: 'Merriweather', serif;
+    color: var(--paper);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
 
-        /* Mobile */
-        @media (max-width: 600px) {
-            .nav-cta { font-size: 0.85rem; padding: 0.45rem 1rem; }
-            .logo { font-size: 1.2rem; }
-            section { padding: 3.5rem 1.25rem; }
-            .form-card { padding: 1.75rem 1.25rem; }
-        }
-    </style>
+  .nav-logo-text span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--camel-light);
+    margin-top: 0.15rem;
+  }
+
+  .nav-links {
+    display: flex; gap: 1.7rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.86rem; font-weight: 500;
+    color: rgba(247,243,234,0.78);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--camel-light); }
+
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    background: var(--urgence);
+    color: #fff;
+    padding: 0.65rem 1.15rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover { background: var(--urgence-dark); transform: translateY(-1px); }
+
+  .nav-cta svg { flex-shrink: 0; }
+
+  .nav-burger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 0.4rem;
+  }
+
+  .nav-burger span { width: 22px; height: 2px; background: var(--paper); display: block; }
+
+  section { position: relative; }
+
+  .hero {
+    background: linear-gradient(155deg, var(--marine-deep) 0%, var(--marine) 55%, var(--marine-mid) 100%);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+    max-width: 1180px; margin: 0 auto;
+  }
+
+  .hero-text {
+    padding: 4.5rem 2.5rem 4rem 1.6rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    color: var(--camel-light);
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 1.3rem;
+  }
+
+  .hero-eyebrow::before {
+    content: ''; width: 26px; height: 1px; background: var(--camel-light);
+  }
+
+  .hero h1 {
+    color: var(--paper);
+    font-size: clamp(2.3rem, 4.2vw, 3.3rem);
+    line-height: 1.12;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .hero-sub {
+    color: rgba(247,243,234,0.82);
+    font-size: 1.08rem;
+    max-width: 480px;
+    margin-bottom: 2.4rem;
+  }
+
+  .hero-actions {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 560px;
+  }
+
+  .action-card {
+    border-radius: 10px;
+    padding: 1.3rem 1.3rem 1.4rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .action-card.urgence {
+    background: linear-gradient(160deg, var(--urgence), var(--urgence-dark));
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .action-card.boutique {
+    background: rgba(247,243,234,0.06);
+    border: 1px solid rgba(193,127,62,0.4);
+  }
+
+  .action-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .action-card.urgence .action-icon { background: rgba(255,255,255,0.18); }
+  .action-card.boutique .action-icon { background: rgba(193,127,62,0.22); }
+
+  .action-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  .action-card.urgence .action-label { color: rgba(255,255,255,0.85); }
+  .action-card.boutique .action-label { color: var(--camel-light); }
+
+  .action-title {
+    font-family: 'Merriweather', serif;
+    font-size: 1.12rem; font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .action-detail {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .action-card.urgence .action-detail { color: rgba(255,255,255,0.85); }
+  .action-card.boutique .action-detail { color: rgba(247,243,234,0.72); }
+
+  .action-card.boutique .action-detail strong { color: var(--paper); font-weight: 600; }
+
+  .action-card:hover { transform: translateY(-2px); transition: transform 0.18s; }
+
+  .hero-visual {
+    position: relative;
+    min-height: 460px;
+    overflow: hidden;
+  }
+
+  .hero-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute; inset: 0;
+  }
+
+  .hero-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, var(--marine-deep) 0%, rgba(11,23,41,0.15) 28%, rgba(11,23,41,0) 55%);
+  }
+
+  .hero-tag {
+    position: absolute;
+    left: 1.8rem; bottom: 1.8rem;
+    background: var(--paper);
+    border: 1.5px dashed var(--camel);
+    border-radius: 6px;
+    padding: 0.8rem 1.1rem;
+    max-width: 280px;
+    box-shadow: 0 12px 30px rgba(11,23,41,0.3);
+  }
+
+  .hero-tag-top {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--leather);
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-tag p { font-size: 0.82rem; color: var(--ink); line-height: 1.5; }
+  .hero-tag p strong { color: var(--marine); }
+
+  .trust-bar {
+    background: var(--stone);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: 1180px; margin: 0 auto;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 1.5rem 1.4rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .trust-item:last-child { border-right: none; }
+
+  .trust-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--marine);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .trust-text { font-size: 0.83rem; font-weight: 600; color: var(--marine); line-height: 1.4; }
+  .trust-text span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.76rem; margin-top: 0.15rem; }
+
+  .section-pad { padding: 5.5rem 0; }
+
+  .section-header { text-align: center; max-width: 620px; margin: 0 auto 3.2rem; }
+
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--camel);
+    margin-bottom: 0.9rem;
+  }
+
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; width: 22px; height: 1px; background: var(--camel);
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    line-height: 1.25;
+    margin-bottom: 0.9rem;
+  }
+
+  .section-header p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem;
+  }
+
+  .service-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.8rem 1.6rem;
+    transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    display: flex; flex-direction: column;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(20,35,61,0.1);
+    border-color: var(--camel);
+  }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    background: var(--marine);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; line-height: 1.3; }
+
+  .service-card ul { list-style: none; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 0.42rem; }
+
+  .service-card ul li { display: flex; align-items: flex-start; gap: 0.5rem; }
+
+  .service-card ul li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--camel); margin-top: 0.5rem; flex-shrink: 0;
+  }
+
+  .pricing {
+    background: var(--marine);
+    color: var(--paper);
+  }
+
+  .pricing .section-eyebrow { color: var(--camel-light); }
+  .pricing .section-eyebrow::before, .pricing .section-eyebrow::after { background: var(--camel-light); }
+  .pricing .section-header h2 { color: var(--paper); }
+  .pricing .section-header p { color: rgba(247,243,234,0.72); }
+
+  .price-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .price-card {
+    background: rgba(247,243,234,0.05);
+    border: 1px solid rgba(193,127,62,0.32);
+    border-radius: 10px;
+    padding: 1.6rem 1.6rem 1.5rem;
+  }
+
+  .price-card-cat {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--camel-light);
+    margin-bottom: 1rem;
+  }
+
+  .price-line {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.62rem 0;
+    border-bottom: 1px dashed rgba(247,243,234,0.18);
+    font-size: 0.88rem;
+  }
+
+  .price-line:last-child { border-bottom: none; }
+
+  .price-line span:first-child { color: rgba(247,243,234,0.88); }
+
+  .price-line strong {
+    font-family: 'Merriweather', serif;
+    color: var(--camel-light);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .price-note {
+    display: flex; align-items: center; gap: 0.8rem;
+    justify-content: center;
+    background: rgba(193,127,62,0.14);
+    border: 1px solid rgba(193,127,62,0.4);
+    border-radius: 8px;
+    padding: 1rem 1.4rem;
+    font-size: 0.88rem;
+    color: var(--paper);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .price-note strong { color: var(--camel-light); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem;
+  }
+
+  .review-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.7rem;
+  }
+
+  .review-stars { color: var(--camel); font-size: 0.95rem; margin-bottom: 0.8rem; }
+
+  .review-card p { font-size: 0.9rem; color: var(--ink); line-height: 1.7; margin-bottom: 1.2rem; }
+
+  .review-author { display: flex; align-items: center; gap: 0.7rem; }
+
+  .review-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--marine); color: var(--camel-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; font-family: 'Merriweather', serif;
+    flex-shrink: 0;
+  }
+
+  .review-name { font-size: 0.85rem; font-weight: 700; color: var(--marine); }
+  .review-meta { font-size: 0.74rem; color: var(--ink-soft); }
+
+  .contact {
+    background: var(--stone);
+  }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3rem;
+  }
+
+  .contact-info h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+  .contact-info > p { color: var(--ink-soft); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  .info-block { display: flex; gap: 1rem; margin-bottom: 1.6rem; align-items: flex-start; }
+
+  .info-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 50%; background: var(--marine);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .info-block-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--camel); margin-bottom: 0.3rem;
+  }
+
+  .info-block p, .info-block a { font-size: 0.92rem; color: var(--ink); line-height: 1.6; text-decoration: none; }
+  .info-block a:hover { color: var(--marine); text-decoration: underline; }
+
+  .hours-table { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; font-size: 0.88rem; }
+  .hours-day { color: var(--ink-soft); }
+  .hours-time { font-weight: 600; color: var(--ink); text-align: right; }
+  .hours-time.closed { color: var(--urgence); }
+
+  .metro-note {
+    margin-top: 1.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.85rem; color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.8rem 1.1rem;
+  }
+
+  .contact-right { display: flex; flex-direction: column; gap: 1.4rem; }
+
+  .map-frame {
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 26px rgba(20,35,61,0.08);
+  }
+
+  .map-frame iframe { width: 100%; height: 230px; border: 0; display: block; }
+
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.8rem;
+  }
+
+  .form-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .form-card > p { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.4rem; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-soft); margin-bottom: 0.4rem;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.68rem 0.85rem;
+    border: 1.5px solid var(--line); border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-size: 0.88rem;
+    background: var(--cream); color: var(--ink);
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--camel); background: var(--paper);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-submit {
+    width: 100%; background: var(--marine); color: var(--paper);
+    border: none; border-radius: 6px; padding: 0.85rem;
+    font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: background 0.2s;
+  }
+
+  .form-submit:hover { background: var(--marine-deep); }
+  .form-submit:disabled { background: var(--ink-soft); cursor: not-allowed; }
+
+  .spinner {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
+    animation: spin 0.7s linear infinite; display: none;
+  }
+  .form-submit.loading .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .form-feedback {
+    margin-top: 0.9rem; font-size: 0.82rem; border-radius: 6px;
+    padding: 0.7rem 0.9rem; display: none; align-items: center; gap: 0.5rem;
+  }
+  .form-feedback.show { display: flex; }
+  .form-feedback.success { background: rgba(20,35,61,0.06); color: var(--marine); border: 1px solid rgba(20,35,61,0.18); }
+  .form-feedback.error { background: rgba(178,58,46,0.08); color: var(--urgence-dark); border: 1px solid rgba(178,58,46,0.25); }
+
+  footer {
+    background: var(--marine-deep);
+    color: rgba(247,243,234,0.65);
+    padding: 3rem 0 0;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .footer-logo {
+    display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem;
+  }
+
+  .footer-logo-text { font-family: 'Merriweather', serif; color: var(--paper); font-size: 1.1rem; font-weight: 700; }
+
+  footer h4 {
+    font-family: 'Inter', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(247,243,234,0.85); margin-bottom: 1rem;
+  }
+
+  footer p, footer a {
+    font-size: 0.85rem; line-height: 1.9;
+    color: rgba(247,243,234,0.6); text-decoration: none; display: block;
+  }
+
+  footer a:hover { color: var(--camel-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(247,243,234,0.1);
+    padding: 1.1rem 0; font-size: 0.76rem;
+    color: rgba(247,243,234,0.4);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .mobile-cta {
+    display: none;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 280px; order: -1; }
+    .hero-text { padding: 2.6rem 1.6rem 2.8rem; }
+    .hero-actions { grid-template-columns: 1fr; max-width: 100%; }
+    .trust-row { grid-template-columns: 1fr 1fr; }
+    .trust-item:nth-child(2) { border-right: none; }
+    .trust-item:nth-child(3), .trust-item:nth-child(4) { border-top: 1px solid var(--line); }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    .nav-cta { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    body { padding-bottom: 78px; }
+    .mobile-cta {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+      z-index: 300; background: var(--urgence);
+      align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.95rem 1rem;
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.25);
+      text-decoration: none;
+    }
+    .mobile-cta-text { color: #fff; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- NAV -->
-    <nav>
-        <div class="nav-inner">
-            <a href="#" class="logo">
-                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path d="M11 2L3 11h6l-1 7 8-9h-6l1-7z"/>
-                </svg>
-                Legendre Électricité
-            </a>
-            <a href="tel:0667087258" class="nav-cta">
-                📞 06 67 08 72 58
-            </a>
-        </div>
-    </nav>
+<header class="nav">
+  <div class="nav-row">
+    <a href="#accueil" class="nav-logo">
+      <span class="nav-logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="5"></circle>
+          <path d="M10.5 10.5 20 20"></path>
+          <path d="M16.5 16.5 20 13"></path>
+          <path d="M18.5 18.5 22 15"></path>
+        </svg>
+      </span>
+      <span class="nav-logo-text">L'Atelier Vaugirard<span>Serrurerie · Cordonnerie · Gravure</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33100000000" class="nav-cta">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      Urgence Serrurerie
+    </a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.getElementById('navMobile').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <header class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-stripe"></div>
-        <div class="hero-content">
-            <div class="hero-badge">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="4"/></svg>
-                Artisan local · Nogent-sur-Marne
-            </div>
-            <h1>
-                Électricien
-                <span class="accent">de confiance</span>
-            </h1>
-            <p class="hero-sub">
-                Dépannage urgent, mise aux normes et installations électriques à Nogent-sur-Marne et dans un rayon de 15 km. Devis gratuit.
-            </p>
-            <div class="hero-btns">
-                <a href="tel:0667087258" class="btn-urgence">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                    </svg>
-                    Urgence : 06 67 08 72 58
-                </a>
-                <a href="#contact" class="btn-devis">Demander un devis →</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- TRUST BAR -->
-    <div class="trust-bar">
-        <div class="trust-inner">
-            <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Artisan certifié
-            </div>
-            <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Réponse rapide
-            </div>
-            <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                Devis gratuit
-            </div>
-            <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                Norme NF C 15-100
-            </div>
-        </div>
+<section class="hero" id="accueil">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Artisan de quartier depuis 1991</p>
+      <h1>Votre artisan<br>de quartier.</h1>
+      <p class="hero-sub">Serrurerie, cordonnerie et reproduction de clés à Paris 15. Un dépannage honnête quand ça presse, un savoir-faire fidèle quand vous passez nous voir.</p>
+      <div class="hero-actions">
+        <a href="tel:+33100000000" class="action-card urgence">
+          <span class="action-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="action-label">Dépannage 7j/7</span>
+          <span class="action-title">Porte claquée, perdu vos clés ?</span>
+          <span class="action-detail">Intervention en 30 min en moyenne. Appelez directement le 01 00 00 00 00.</span>
+        </a>
+        <a href="#contact" class="action-card boutique">
+          <span class="action-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5 12 3l9 6.5"></path>
+              <path d="M5 9.5V21h14V9.5"></path>
+              <path d="M9 21v-6h6v6"></path>
+            </svg>
+          </span>
+          <span class="action-label">Service de quartier</span>
+          <span class="action-title">Passer en boutique</span>
+          <span class="action-detail"><strong>Mar–Sam, 9h–19h.</strong> 14 rue de Vaugirard, 75015 Paris. Clés minute et cordonnerie sans rendez-vous.</span>
+        </a>
+      </div>
     </div>
-
-    <!-- PRESTATIONS -->
-    <section class="prestations" id="prestations">
-        <div class="section-inner">
-            <p class="section-label">Ce que je fais</p>
-            <h2>Mes prestations</h2>
-            <div class="presta-grid">
-                <div class="presta-card">
-                    <div class="presta-num">01</div>
-                    <h3>Dépannage urgent</h3>
-                    <p>Coupure de courant, prise ou interrupteur défaillant, recherche de panne complexe. Intervention 7j/7, disponible rapidement.</p>
-                </div>
-                <div class="presta-card">
-                    <div class="presta-num">02</div>
-                    <h3>Mise aux normes</h3>
-                    <p>Remise en conformité complète de votre tableau électrique selon la norme NF C 15-100. Attestation Consuel si nécessaire.</p>
-                </div>
-                <div class="presta-card">
-                    <div class="presta-num">03</div>
-                    <h3>Installations</h3>
-                    <p>Pose de prises et circuits supplémentaires, éclairage LED, radiateurs électriques, VMC, volets roulants et domotique.</p>
-                </div>
-                <div class="presta-card">
-                    <div class="presta-num">04</div>
-                    <h3>Rénovation</h3>
-                    <p>Refonte complète de l'installation électrique lors d'une rénovation, extension ou aménagement de combles ou sous-sols.</p>
-                </div>
-                <div class="presta-card">
-                    <div class="presta-num">05</div>
-                    <h3>Borne de recharge</h3>
-                    <p>Installation de borne IRVE pour véhicule électrique à votre domicile ou en copropriété. Dossier et démarches compris.</p>
-                </div>
-                <div class="presta-card">
-                    <div class="presta-num">06</div>
-                    <h3>Diagnostic</h3>
-                    <p>Audit complet de votre installation existante avec rapport détaillé et recommandations hiérarchisées par priorité.</p>
-                </div>
-            </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" alt="Artisan tournant une clé sur un établi en bois" loading="eager" />
+      <div class="hero-tag">
+        <div class="hero-tag-top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8C4A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+          Devis signé avant tout dépannage
         </div>
-    </section>
+        <p>Le prix annoncé au téléphone est <strong>le prix payé sur place</strong>. Aucune surprise.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ZONE + CONTACT -->
-    <section class="zone-contact" id="contact">
-        <div class="section-inner">
-            <div class="zone-contact-grid">
-                <div>
-                    <p class="section-label">Où j'interviens</p>
-                    <h2>Zone d'intervention</h2>
-                    <p style="color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.7;">
-                        Basé à <strong style="color:#fff">Nogent-sur-Marne (94130)</strong>, je me déplace rapidement dans un rayon de 15 km autour de Nogent. Pour les urgences, je priorise votre appel.
-                    </p>
-                    <div class="zone-tags">
-                        <span class="zone-tag">Nogent-sur-Marne</span>
-                        <span class="zone-tag">Le Perreux-sur-Marne</span>
-                        <span class="zone-tag">Bry-sur-Marne</span>
-                        <span class="zone-tag">Fontenay-sous-Bois</span>
-                        <span class="zone-tag">Champigny-sur-Marne</span>
-                        <span class="zone-tag">Vincennes</span>
-                        <span class="zone-tag">Saint-Maur-des-Fossés</span>
-                        <span class="zone-tag">Paris Est (20ème)</span>
-                    </div>
+<section class="trust-bar">
+  <div class="trust-row">
+    <div class="trust-item">
+      <span class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M16 7V5a4 4 0 0 0-8 0v2"></path></svg>
+      </span>
+      <span class="trust-text">Tarifs annoncés<span>avant toute intervention</span></span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"></path></svg>
+      </span>
+      <span class="trust-text">Artisan certifié<span>30 ans d'expérience</span></span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 13h6M9 17h6"></path></svg>
+      </span>
+      <span class="trust-text">Devis gratuit<span>sans engagement</span></span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8l-6.2 3.3 1.2-6.9-5-4.9 6.9-1z"></path></svg>
+      </span>
+      <span class="trust-text">5,0 / 5<span>sur Google Avis</span></span>
+    </div>
+  </div>
+</section>
 
-                    <div class="info-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <span><strong>Disponibilité :</strong> Urgences traitées en priorité</span>
-                    </div>
-                    <div class="info-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                        <span><strong>Téléphone :</strong> <a href="tel:0667087258" style="color: var(--yellow); text-decoration: none;">06 67 08 72 58</a></span>
-                    </div>
-                    <div class="info-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        <span><strong>Devis :</strong> Gratuit et sans engagement</span>
-                    </div>
-                </div>
+<section class="section-pad" id="services">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Notre savoir-faire</p>
+      <h2>Quatre métiers, un seul atelier</h2>
+      <p>Du dépannage en urgence aux petites réparations du quotidien, tout est fait sur place, par la même main.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </span>
+        <h3>Dépannage serrurerie</h3>
+        <ul>
+          <li>Ouverture de porte claquée ou bloquée</li>
+          <li>Changement de cylindre et serrure</li>
+          <li>Blindage et renfort de porte</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"></circle><path d="M11.5 11.5 21 21"></path><path d="M16.2 16.2 21 11.4"></path></svg>
+        </span>
+        <h3>Reproduction de clés</h3>
+        <ul>
+          <li>Clés minute, faites pendant que vous attendez</li>
+          <li>Clés brevetées et copies sécurisées</li>
+          <li>Badges Vigik et télécommandes auto</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-6a4 4 0 0 1 4-4h2l2-3 4 1 2 5-2 1v6z"></path><path d="M4 19h16"></path></svg>
+        </span>
+        <h3>Cordonnerie</h3>
+        <ul>
+          <li>Ressemelage cuir et caoutchouc</li>
+          <li>Pose et réparation de talons</li>
+          <li>Entretien et petite maroquinerie</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="1"></rect><path d="M3 9h18"></path><circle cx="8" cy="13.5" r="1.3"></circle><path d="M11.5 13h6"></path></svg>
+        </span>
+        <h3>Gravure & tampons</h3>
+        <ul>
+          <li>Plaques professionnelles et résidentielles</li>
+          <li>Boîtes aux lettres personnalisées</li>
+          <li>Médailles et tampons encreurs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div>
-                    <div class="form-card">
-                        <h3>Demande de rappel</h3>
-                        <form onsubmit="handleSubmit(event)">
-                            <div class="form-group">
-                                <label>Nom / Entreprise</label>
-                                <input type="text" required placeholder="Jean Dupont">
-                            </div>
-                            <div class="form-group">
-                                <label>Téléphone</label>
-                                <input type="tel" required placeholder="06 00 00 00 00">
-                            </div>
-                            <div class="form-group">
-                                <label>Votre besoin</label>
-                                <textarea rows="4" required placeholder="Décrivez votre problème ou votre projet électrique…"></textarea>
-                            </div>
-                            <button type="submit" class="btn-submit">Envoyer ma demande →</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+<section class="pricing" id="tarifs">
+  <div class="wrap section-pad">
+    <div class="section-header">
+      <p class="section-eyebrow">Transparence totale</p>
+      <h2>Nos tarifs de base, TTC</h2>
+      <p>Des prix de départ annoncés ici, confirmés au téléphone et écrits sur le devis avant toute intervention.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-card-cat">Serrurerie</div>
+        <div class="price-line"><span>Ouverture de porte claquée</span><strong>Dès 80 €</strong></div>
+        <div class="price-line"><span>Changement de cylindre</span><strong>Dès 95 €</strong></div>
+        <div class="price-line"><span>Diagnostic et devis blindage</span><strong>Gratuit</strong></div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-cat">Clés & badges</div>
+        <div class="price-line"><span>Double de clé plate</span><strong>Dès 6 €</strong></div>
+        <div class="price-line"><span>Clé de sécurité brevetée</span><strong>Dès 18 €</strong></div>
+        <div class="price-line"><span>Badge Vigik</span><strong>Dès 15 €</strong></div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-cat">Cordonnerie</div>
+        <div class="price-line"><span>Pose de talon</span><strong>Dès 12 €</strong></div>
+        <div class="price-line"><span>Ressemelage cuir</span><strong>Dès 35 €</strong></div>
+        <div class="price-line"><span>Entretien cuir complet</span><strong>Dès 10 €</strong></div>
+      </div>
+    </div>
+    <div class="price-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDA468" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+      <span><strong>Aucun frais caché.</strong> Le devis est signé par vous avant tout dépannage, urgence comme intervention planifiée.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="avis">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Ils nous font confiance</p>
+      <h2>Ce que disent nos clients</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>Porte claquée un dimanche soir, ils sont arrivés en moins de 25 minutes et le prix annoncé au téléphone était exactement celui payé sur place. Aucune mauvaise surprise.</p>
+        <div class="review-author">
+          <span class="review-avatar">ML</span>
+          <div><div class="review-name">Marc L.</div><div class="review-meta">Paris 15 · il y a 2 mois</div></div>
         </div>
-    </section>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>Mes chaussures préférées ont retrouvé une seconde vie grâce au ressemelage. Travail soigné, prix honnête, et l'artisan prend vraiment le temps d'expliquer ce qu'il fait.</p>
+        <div class="review-author">
+          <span class="review-avatar">SB</span>
+          <div><div class="review-name">Sophie B.</div><div class="review-meta">Paris 15 · il y a 1 mois</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>J'ai fait refaire ma plaque de boîte aux lettres et une copie de clé brevetée le même jour, sans rendez-vous. Rapide, propre, et nettement moins cher qu'ailleurs dans le quartier.</p>
+        <div class="review-author">
+          <span class="review-avatar">JK</span>
+          <div><div class="review-name">Julien K.</div><div class="review-meta">Paris 15 · il y a 3 semaines</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>
-            <strong style="color: rgba(255,255,255,0.5);">Legendre Électricité</strong> — Nogent-sur-Marne (94130)<br>
-            <a href="tel:0667087258">06 67 08 72 58</a> · Artisan indépendant · Devis gratuit<br>
-            <span style="margin-top: 0.5rem; display:block;">© 2026 Legendre Électricité. Tous droits réservés.</span>
-        </p>
-    </footer>
+<section class="contact" id="contact">
+  <div class="wrap section-pad">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Nous trouver</h2>
+        <p>Au cœur du 15e arrondissement, à deux pas du métro Vaugirard.</p>
 
-    <script>
-        function handleSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('.btn-submit');
-            btn.textContent = '✓ Message envoyé !';
-            btn.style.background = '#2ecc71';
-            btn.style.color = '#fff';
-            setTimeout(() => {
-                btn.textContent = 'Envoyer ma demande →';
-                btn.style.background = '';
-                btn.style.color = '';
-                e.target.reset();
-            }, 3000);
+        <div class="info-block">
+          <span class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </span>
+          <div>
+            <div class="info-block-label">Adresse</div>
+            <p>14 rue de Vaugirard<br>75015 Paris</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <span class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </span>
+          <div>
+            <div class="info-block-label">Téléphone</div>
+            <p><a href="tel:+33100000000">01 00 00 00 00</a></p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <span class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </span>
+          <div>
+            <div class="info-block-label">Horaires boutique</div>
+            <div class="hours-table">
+              <span class="hours-day">Lundi</span><span class="hours-time closed">Fermé</span>
+              <span class="hours-day">Mardi – Samedi</span><span class="hours-time">9h00 – 19h00</span>
+              <span class="hours-day">Dimanche</span><span class="hours-time closed">Fermé</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metro-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"></rect><path d="M8 21l1-4M16 21l-1-4M8 11h8"></path></svg>
+          <span>À deux pas du métro Vaugirard (ligne 12), boutique visible depuis la rue.</span>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="map-frame">
+          <iframe src="https://maps.google.com/maps?q=Vaugirard,75015+Paris&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+
+        <div class="form-card">
+          <h3>Une question, un besoin précis ?</h3>
+          <p>Décrivez votre besoin, nous vous répondons rapidement.</p>
+          <form id="contactForm">
+            <input type="hidden" name="access_key" value="d30faa67-b86f-4cb9-890b-c2167e1726ae">
+            <input type="hidden" name="subject" value="Nouveau message — L'Atelier Vaugirard">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" name="Nom" required placeholder="Votre nom" />
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" name="Telephone" required placeholder="06 12 34 56 78" />
+            </div>
+            <div class="form-group">
+              <label>Votre besoin</label>
+              <select name="Besoin">
+                <option>Dépannage serrurerie</option>
+                <option>Reproduction de clés</option>
+                <option>Cordonnerie</option>
+                <option>Gravure & tampons</option>
+                <option>Autre demande</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea name="message" required placeholder="Décrivez votre besoin en quelques mots"></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submitBtn">
+              <span class="spinner"></span>
+              <span id="submitLabel">Envoyer ma demande</span>
+            </button>
+            <div class="form-feedback success" id="successMsg">✓ Message envoyé. Nous vous recontactons rapidement.</div>
+            <div class="form-feedback error" id="errorMsg">Une erreur est survenue. Appelez-nous au 01 00 00 00 00.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="nav-logo-mark" style="border-color:rgba(193,127,62,0.5)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C17F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"></circle><path d="M10.5 10.5 20 20"></path><path d="M16.5 16.5 20 13"></path><path d="M18.5 18.5 22 15"></path></svg>
+          </span>
+          <span class="footer-logo-text">L'Atelier Vaugirard</span>
+        </div>
+        <p>Serrurerie, cordonnerie et gravure.<br>Un artisan, quatre métiers, depuis 1991.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#services">Services</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#avis">Avis clients</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Infos pratiques</h4>
+        <p>14 rue de Vaugirard, 75015 Paris</p>
+        <p>01 00 00 00 00</p>
+        <p>Mar–Sam : 9h–19h · Dim & Lun : Fermé</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; width:100%;">
+      <span>© 2026 L'Atelier Vaugirard — Paris 15</span>
+      <span>Façonné à la main, au sens propre.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+33100000000" class="mobile-cta">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+  <span class="mobile-cta-text">Urgence Serrurerie — 01 00 00 00 00</span>
+</a>
+
+<div class="nav-links" id="navMobile" style="position:fixed; top:64px; left:0; right:0; background:var(--marine-deep); flex-direction:column; padding:0; z-index:199; display:none; gap:0;">
+</div>
+
+<script>
+  var contactForm = document.getElementById('contactForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = document.getElementById('submitLabel');
+  var successMsg = document.getElementById('successMsg');
+  var errorMsg = document.getElementById('errorMsg');
+
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    successMsg.classList.remove('show');
+    errorMsg.classList.remove('show');
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    submitLabel.textContent = 'Envoi en cours...';
+
+    var formData = new FormData(contactForm);
+    var payload = Object.fromEntries(formData.entries());
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        submitLabel.textContent = 'Envoyer ma demande';
+
+        if (data && data.success) {
+          contactForm.reset();
+          successMsg.classList.add('show');
+        } else {
+          errorMsg.classList.add('show');
         }
-    </script>
+      })
+      .catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        submitLabel.textContent = 'Envoyer ma demande';
+        errorMsg.classList.add('show');
+      });
+  });
+
+  var navMobile = document.getElementById('navMobile');
+  var burger = document.querySelector('.nav-burger');
+  var mobileLinks = ['#services', '#tarifs', '#avis', '#contact'];
+  var mobileLabels = ['Services', 'Tarifs', 'Avis clients', 'Contact'];
+  mobileLinks.forEach(function (href, i) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = mobileLabels[i];
+    a.style.padding = '1rem 1.6rem';
+    a.style.color = 'rgba(247,243,234,0.85)';
+    a.style.borderBottom = '1px solid rgba(247,243,234,0.08)';
+    a.style.fontSize = '0.92rem';
+    a.style.fontWeight = '500';
+    a.addEventListener('click', function () { navMobile.style.display = 'none'; });
+    navMobile.appendChild(a);
+  });
+  burger.addEventListener('click', function () {
+    navMobile.style.display = navMobile.style.display === 'none' || !navMobile.style.display ? 'flex' : 'none';
+  });
+</script>
+
 </body>
 </html>
